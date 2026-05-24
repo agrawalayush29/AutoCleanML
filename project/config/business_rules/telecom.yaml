@@ -1,0 +1,157 @@
+# ═══════════════════════════════════════════════════════════════════
+#  AutoCleanML — Telecommunications Domain Business Rules
+# ═══════════════════════════════════════════════════════════════════
+domain: telecom
+display_name: "Telecommunications"
+icon: "📡"
+description: "Constraints for telecom subscriber, usage, billing and churn datasets."
+
+rules:
+
+  # ── Usage ────────────────────────────────────────────────────────
+  - column: data_usage_gb
+    type: range
+    min: 0
+    max: 10000
+    severity: error
+    fix: clip
+    description: "Data usage must be 0–10000 GB"
+
+  - column: call_duration_sec
+    type: range
+    min: 0
+    max: 86400
+    severity: error
+    fix: clip
+    description: "Call duration must be 0–86400 seconds (24 hrs)"
+
+  - column: call_duration_min
+    type: range
+    min: 0
+    max: 1440
+    severity: error
+    fix: clip
+    description: "Call duration must be 0–1440 minutes (24 hrs)"
+
+  - column: sms_count
+    type: range
+    min: 0
+    max: 100000
+    severity: warning
+    fix: clip
+    description: "SMS count must be non-negative and within bounds"
+
+  - column: roaming_data_mb
+    type: range
+    min: 0
+    max: 100000
+    severity: warning
+    fix: clip
+    description: "Roaming data usage must be non-negative"
+
+  # ── Billing ──────────────────────────────────────────────────────
+  - column: monthly_charge
+    type: positive
+    severity: error
+    fix: set_null
+    description: "Monthly charge must be positive"
+
+  - column: total_charges
+    type: positive
+    severity: error
+    fix: set_null
+    description: "Total charges must be positive"
+
+  - column: due_amount
+    type: range
+    min: 0
+    max: 1000000
+    severity: warning
+    fix: clip
+    description: "Due amount must be non-negative"
+
+  - column: arpu
+    type: positive
+    severity: warning
+    fix: set_null
+    description: "Average Revenue Per User must be positive"
+
+  # ── Customer ─────────────────────────────────────────────────────
+  - column: customer_age
+    type: range
+    min: 18
+    max: 120
+    severity: error
+    fix: clip
+    description: "Customer age must be 18–120"
+
+  - column: contract_months
+    type: range
+    min: 0
+    max: 120
+    severity: error
+    fix: clip
+    description: "Contract period must be 0–120 months"
+
+  - column: tenure_months
+    type: range
+    min: 0
+    max: 600
+    severity: warning
+    fix: clip
+    description: "Customer tenure must be 0–600 months"
+
+  - column: num_lines
+    type: range
+    min: 1
+    max: 50
+    severity: warning
+    fix: clip
+    description: "Number of lines must be 1–50 per account"
+
+  # ── Mandatory Fields ─────────────────────────────────────────────
+  - column: customer_id
+    type: not_null
+    severity: error
+    description: "Customer ID must never be missing"
+
+  - column: subscriber_id
+    type: not_null
+    severity: error
+    description: "Subscriber ID must never be missing"
+
+  - column: phone_number
+    type: not_null
+    severity: warning
+    description: "Phone number should not be missing"
+
+  # ── Enumerations ─────────────────────────────────────────────────
+  - column: plan_type
+    type: enum
+    values: [Prepaid, Postpaid, Hybrid, Corporate, Family]
+    severity: warning
+    description: "Plan type must be a recognised value"
+
+  - column: contract_type
+    type: enum
+    values: [Month-to-Month, One Year, Two Year, Lifetime]
+    severity: warning
+    description: "Contract type must be a recognised value"
+
+  - column: churn
+    type: enum
+    values: [Yes, No, 0, 1, True, False, Churn, No Churn]
+    severity: warning
+    description: "Churn label must be binary"
+
+  - column: network_type
+    type: enum
+    values: [2G, 3G, 4G, 4G LTE, 5G, VoLTE]
+    severity: warning
+    description: "Network type must be a recognised standard"
+
+  - column: payment_method
+    type: enum
+    values: [Auto Pay, Manual, Bank Transfer, Credit Card, UPI, Cash]
+    severity: warning
+    description: "Payment method must be recognised"

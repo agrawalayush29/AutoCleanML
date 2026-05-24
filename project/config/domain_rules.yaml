@@ -1,0 +1,90 @@
+# ═══════════════════════════════════════════════════════════════════
+#  AutoCleanML — Hard Business Rules (domain_rules.yaml)
+#  These rules OVERRIDE all statistical learning. They are absolute.
+# ═══════════════════════════════════════════════════════════════════
+#
+#  Rule types:
+#    range      → value must be between min and max
+#    positive   → value must be > 0
+#    not_null   → value must never be missing
+#    date_order → column A must be chronologically before column B
+#    regex      → value must match a regular expression
+#    enum       → value must belong to an allowed set
+#    custom     → arbitrary pandas .eval() expression
+#
+#  Severity:
+#    error   → violation is fixed automatically (using fix strategy)
+#    warning → violation is logged only, data not changed
+#
+#  Fix strategies:
+#    set_null  → replace violating value with NaN (then re-imputed)
+#    clip      → clamp to nearest valid boundary (range rules only)
+#    drop_row  → remove the entire row
+#
+# ═══════════════════════════════════════════════════════════════════
+#  EXAMPLE RULES — Edit or add your own below
+# ═══════════════════════════════════════════════════════════════════
+
+rules:
+
+  # ── Numeric Range Rules ─────────────────────────────────────────
+  - column: age
+    type: range
+    min: 0
+    max: 120
+    severity: error
+    fix: clip
+    description: "Human age cannot be negative or exceed 120"
+
+  - column: salary
+    type: positive
+    severity: error
+    fix: set_null
+    description: "Salary must be positive"
+
+  - column: performance_score
+    type: range
+    min: 0
+    max: 100
+    severity: error
+    fix: clip
+    description: "Performance score is 0-100"
+
+  # ── Not Null Rules ───────────────────────────────────────────────
+  # Uncomment to enforce mandatory fields:
+  # - column: email
+  #   type: not_null
+  #   severity: warning
+  #   description: "Email should not be missing"
+
+  # ── Date Ordering Rules ──────────────────────────────────────────
+  # Uncomment if your dataset has start/end date columns:
+  # - column: start_date
+  #   type: date_order
+  #   before: end_date
+  #   severity: error
+  #   fix: set_null
+  #   description: "Start date must be before end date"
+
+  # ── Enum / Allowed Values Rules ──────────────────────────────────
+  # Uncomment and edit for categorical columns:
+  # - column: department
+  #   type: enum
+  #   values: [Engineering, HR, Finance, Marketing, Management]
+  #   severity: warning
+  #   description: "Department must be one of the allowed values"
+
+  # ── Regex Pattern Rules ──────────────────────────────────────────
+  # - column: email
+  #   type: regex
+  #   pattern: '^[\w.+-]+@[\w-]+\.[a-zA-Z]{2,}$'
+  #   severity: warning
+  #   description: "Email must be valid format"
+
+  # ── Custom Expression Rules ──────────────────────────────────────
+  # Uses pandas .eval() — both columns must exist in the dataset
+  # - column: revenue
+  #   type: custom
+  #   expression: "revenue >= cost"
+  #   severity: warning
+  #   description: "Revenue must be >= cost"

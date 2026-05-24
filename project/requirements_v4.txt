@@ -1,0 +1,36 @@
+# AutoCleanML v4 — Core Requirements
+# Install: pip install -r requirements_v4.txt
+
+# ── Core Data (Polars-first, pandas retained for semantic/ML modules) ──
+polars>=0.20.0
+pyarrow>=14.0.0          # Parquet backend for Polars write_parquet / scan_parquet
+pandas>=1.5.0            # Used by semantic/intelligence/visualization modules
+numpy>=1.23.0
+
+# ── ML & Statistics ───────────────────────────────────────────────────
+scikit-learn>=1.1.0
+scipy>=1.9.0
+
+# ── Visualization ─────────────────────────────────────────────────────
+matplotlib>=3.6.0
+seaborn>=0.12.0
+
+# ── Config & Utilities ────────────────────────────────────────────────
+pyyaml>=6.0
+chardet>=5.0.0
+joblib>=1.2.0
+
+# ── UI ────────────────────────────────────────────────────────────────
+streamlit>=1.28.0
+
+# ── API (v3 new) ───────────────────────────────────────────────────────
+fastapi>=0.104.0
+uvicorn[standard]>=0.24.0
+python-multipart>=0.0.6
+
+# ── Optional: LLM ─────────────────────────────────────────────────────
+# requests>=2.28.0   # For Ollama HTTP API (alternative to subprocess)
+
+# ── Optional: Causal Inference ────────────────────────────────────────
+# dowhy>=0.11        # pip install dowhy
+# econml>=0.14       # pip install econml

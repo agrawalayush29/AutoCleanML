@@ -1,0 +1,179 @@
+# ═══════════════════════════════════════════════════════════════════
+#  AutoCleanML — Retail & E-commerce Domain Business Rules
+# ═══════════════════════════════════════════════════════════════════
+domain: retail
+display_name: "Retail & E-commerce"
+icon: "🛒"
+description: "Business constraints for retail, e-commerce, inventory, and supply-chain datasets."
+
+rules:
+
+  # ── Pricing ──────────────────────────────────────────────────────
+  - column: price
+    type: positive
+    severity: error
+    fix: set_null
+    description: "Price must be positive"
+
+  - column: cost
+    type: positive
+    severity: error
+    fix: set_null
+    description: "Cost must be positive"
+
+  - column: selling_price
+    type: positive
+    severity: error
+    fix: set_null
+    description: "Selling price must be positive"
+
+  - column: mrp
+    type: positive
+    severity: error
+    fix: set_null
+    description: "Maximum Retail Price must be positive"
+
+  - column: discount
+    type: range
+    min: 0
+    max: 100
+    severity: error
+    fix: clip
+    description: "Discount percentage must be 0–100%"
+
+  - column: discount_percent
+    type: range
+    min: 0
+    max: 100
+    severity: error
+    fix: clip
+    description: "Discount percentage must be 0–100%"
+
+  - column: tax_rate
+    type: range
+    min: 0
+    max: 100
+    severity: warning
+    fix: clip
+    description: "Tax rate must be 0–100%"
+
+  # ── Quantity & Inventory ─────────────────────────────────────────
+  - column: quantity
+    type: range
+    min: 0
+    max: 1000000
+    severity: error
+    fix: clip
+    description: "Quantity must be non-negative and within bounds"
+
+  - column: stock_quantity
+    type: range
+    min: 0
+    max: 10000000
+    severity: warning
+    fix: clip
+    description: "Stock quantity must be non-negative"
+
+  - column: units_sold
+    type: range
+    min: 0
+    max: 1000000
+    severity: error
+    fix: set_null
+    description: "Units sold cannot be negative"
+
+  - column: return_quantity
+    type: range
+    min: 0
+    max: 1000000
+    severity: warning
+    fix: clip
+    description: "Return quantity must be non-negative"
+
+  # ── Ratings & Reviews ────────────────────────────────────────────
+  - column: rating
+    type: range
+    min: 1
+    max: 5
+    severity: error
+    fix: clip
+    description: "Product rating must be 1–5 stars"
+
+  - column: review_rating
+    type: range
+    min: 1
+    max: 5
+    severity: error
+    fix: clip
+    description: "Review rating must be 1–5"
+
+  - column: customer_satisfaction
+    type: range
+    min: 0
+    max: 10
+    severity: warning
+    fix: clip
+    description: "Customer satisfaction score must be 0–10"
+
+  # ── Mandatory Fields ─────────────────────────────────────────────
+  - column: product_id
+    type: not_null
+    severity: error
+    description: "Product ID must never be missing"
+
+  - column: order_id
+    type: not_null
+    severity: error
+    description: "Order ID must never be missing"
+
+  - column: sku
+    type: not_null
+    severity: warning
+    description: "SKU should not be missing"
+
+  # ── Enumerations ─────────────────────────────────────────────────
+  - column: order_status
+    type: enum
+    values: [Pending, Processing, Shipped, Delivered, Cancelled, Returned, Refunded]
+    severity: warning
+    description: "Order status must be a recognised value"
+
+  - column: payment_method
+    type: enum
+    values: [Credit Card, Debit Card, Net Banking, UPI, Cash, Wallet, COD, EMI]
+    severity: warning
+    description: "Payment method must be a recognised value"
+
+  - column: category
+    type: enum
+    values: [Electronics, Clothing, Food, Books, Home, Sports, Beauty, Toys, Automotive, Health]
+    severity: warning
+    description: "Product category must be a standard value"
+
+  - column: shipping_method
+    type: enum
+    values: [Standard, Express, Overnight, Same-Day, Pickup]
+    severity: warning
+    description: "Shipping method must be recognised"
+
+  # ── Date Ordering ────────────────────────────────────────────────
+  - column: order_date
+    type: date_order
+    before: ship_date
+    severity: error
+    fix: set_null
+    description: "Order date must precede shipment date"
+
+  - column: ship_date
+    type: date_order
+    before: delivery_date
+    severity: error
+    fix: set_null
+    description: "Shipment date must precede delivery date"
+
+  - column: order_date
+    type: date_order
+    before: delivery_date
+    severity: error
+    fix: set_null
+    description: "Order date must precede delivery date"

@@ -1,0 +1,10 @@
+[server]
+# Remove the upload size cap — set to 50 GB (in MB)
+# Streamlit's built-in file uploader is still not suitable for files > ~500 MB
+# in a browser context. For files like 15 GB CSVs, use the "Local File Path"
+# input on the Upload page instead — it reads directly from disk.
+maxUploadSize = 51200     # 50 GB in MB
+maxMessageSize = 51200    # keep WebSocket frame limit in sync
+
+[browser]
+gatherUsageStats = false

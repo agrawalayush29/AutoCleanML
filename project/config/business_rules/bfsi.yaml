@@ -1,0 +1,172 @@
+# ═══════════════════════════════════════════════════════════════════
+#  AutoCleanML — BFSI Domain Business Rules
+#  Banking, Financial Services & Insurance
+# ═══════════════════════════════════════════════════════════════════
+domain: bfsi
+display_name: "Banking, Financial Services & Insurance"
+icon: "🏦"
+description: "RBI/Basel III aligned constraints for banking, lending, insurance and capital markets data."
+
+rules:
+
+  # ── Credit & Risk ────────────────────────────────────────────────
+  - column: credit_score
+    type: range
+    min: 300
+    max: 900
+    severity: error
+    fix: clip
+    description: "Credit score must be 300–900 (CIBIL / FICO scale)"
+
+  - column: cibil_score
+    type: range
+    min: 300
+    max: 900
+    severity: error
+    fix: clip
+    description: "CIBIL score must be between 300 and 900"
+
+  - column: risk_score
+    type: range
+    min: 0
+    max: 100
+    severity: warning
+    fix: clip
+    description: "Internal risk score should be 0–100"
+
+  - column: ltv_ratio
+    type: range
+    min: 0
+    max: 100
+    severity: error
+    fix: clip
+    description: "Loan-to-Value ratio must be 0–100%"
+
+  - column: debt_to_income
+    type: range
+    min: 0
+    max: 100
+    severity: warning
+    fix: clip
+    description: "Debt-to-Income ratio must be 0–100%"
+
+  # ── Loan & Interest ──────────────────────────────────────────────
+  - column: loan_amount
+    type: positive
+    severity: error
+    fix: set_null
+    description: "Loan amount must be positive"
+
+  - column: interest_rate
+    type: range
+    min: 0
+    max: 100
+    severity: error
+    fix: clip
+    description: "Interest rate must be 0–100%"
+
+  - column: emi_amount
+    type: positive
+    severity: error
+    fix: set_null
+    description: "EMI amount must be positive"
+
+  - column: loan_tenure
+    type: range
+    min: 1
+    max: 360
+    severity: warning
+    fix: clip
+    description: "Loan tenure (months) should be 1–360"
+
+  # ── Account & Balance ────────────────────────────────────────────
+  - column: account_balance
+    type: range
+    min: -10000000
+    max: 10000000000
+    severity: warning
+    fix: set_null
+    description: "Account balance within reasonable bounds"
+
+  - column: transaction_amount
+    type: range
+    min: 0
+    max: 100000000
+    severity: error
+    fix: set_null
+    description: "Transaction amount must be non-negative"
+
+  - column: premium_amount
+    type: positive
+    severity: error
+    fix: set_null
+    description: "Insurance premium must be positive"
+
+  # ── Mandatory Fields ─────────────────────────────────────────────
+  - column: customer_id
+    type: not_null
+    severity: error
+    description: "Customer ID must never be missing (KYC requirement)"
+
+  - column: account_number
+    type: not_null
+    severity: error
+    description: "Account number is mandatory"
+
+  - column: pan_number
+    type: not_null
+    severity: warning
+    description: "PAN number should be present for KYC"
+
+  # ── Enumerations ─────────────────────────────────────────────────
+  - column: account_status
+    type: enum
+    values: [Active, Inactive, Dormant, Closed, Suspended, NPA]
+    severity: warning
+    description: "Account status must be a recognised value"
+
+  - column: loan_type
+    type: enum
+    values: [Home Loan, Personal Loan, Vehicle Loan, Education Loan, Business Loan, Gold Loan, Overdraft, Credit Card]
+    severity: warning
+    description: "Loan type must be a recognised product"
+
+  - column: risk_rating
+    type: enum
+    values: [AAA, AA, A, BBB, BB, B, CCC, CC, C, D]
+    severity: warning
+    description: "Credit rating must follow standard scale"
+
+  - column: account_type
+    type: enum
+    values: [Savings, Current, Fixed Deposit, Recurring Deposit, NRE, NRO, FCNR]
+    severity: warning
+    description: "Account type must be a recognised category"
+
+  # ── Date Ordering ────────────────────────────────────────────────
+  - column: account_open_date
+    type: date_order
+    before: loan_disbursement_date
+    severity: warning
+    fix: set_null
+    description: "Account must be opened before loan is disbursed"
+
+  - column: loan_start_date
+    type: date_order
+    before: loan_end_date
+    severity: error
+    fix: set_null
+    description: "Loan start date must precede loan end date"
+
+  # ── Regex Patterns ───────────────────────────────────────────────
+  - column: ifsc_code
+    type: regex
+    pattern: '^[A-Z]{4}0[A-Z0-9]{6}$'
+    severity: warning
+    description: "IFSC code must match RBI format"
+
+  - column: pan_number
+    type: regex
+    pattern: '^[A-Z]{5}[0-9]{4}[A-Z]{1}$'
+    severity: warning
+    description: "PAN number must match standard format"

@@ -1,0 +1,17 @@
+# LLM Configuration for AutoCleanML
+# Supports local-only models via Ollama (no internet required)
+
+provider: "ollama"          # ollama | none
+model: "llama3.2"           # Model name in Ollama
+timeout: 30                 # Seconds before giving up
+max_tokens: 200
+
+# Tasks LLM is used for (set false to disable individually)
+tasks:
+  column_purpose_inference: true   # "What does this column represent?"
+  cleaning_strategy_advice: true   # "What imputation to use?"
+  anomaly_explanation: true        # "Why is this an outlier?"
+  relationship_detection: false    # CPU-heavy, off by default
+
+# Fallback: if LLM unavailable, use heuristics only
+fallback_to_heuristics: true

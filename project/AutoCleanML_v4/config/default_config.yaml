@@ -1,0 +1,34 @@
+profiler:
+  sample_size: 10000
+  correlation_threshold: 0.95
+semantic:
+  pattern_match_threshold: 0.8
+  cardinality_cat_ratio: 0.05
+  max_cardinality_ohe: 10
+  max_cardinality_label: 50
+intelligence:
+  confidence_threshold: 0.7
+  use_llm: false
+  llm_model: llama3.2
+transformation:
+  missing_col_threshold: 0.6
+  missing_row_threshold: 0.7
+  outlier_iqr_multiplier: 3.0
+  outlier_strategy: cap
+  impute_strategy: intelligent
+feature_engineering:
+  encode_categoricals: true
+  create_date_features: true
+  create_aggregate_features: true
+validation:
+  run_statistical_tests: true
+  distribution_check: true
+output:
+  train_test_split: 0.8
+  random_state: 42
+  report_format: txt
+  save_visualizations: true
+performance:
+  use_polars: true
+  polars_streaming: false
+  chunk_size: 50000

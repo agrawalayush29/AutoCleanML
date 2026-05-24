@@ -1,0 +1,156 @@
+# ═══════════════════════════════════════════════════════════════
+#  AutoCleanML v3 — pyproject.toml
+#  Modern Python packaging (PEP 517/518/621 standard since 2020)
+#
+#  Install (development mode):
+#    pip install -e ".[dev]"
+#
+#  Install with LLM support:
+#    pip install -e ".[llm]"
+#
+#  Install with API support:
+#    pip install -e ".[api]"
+#
+#  Install everything:
+#    pip install -e ".[dev,llm,api,causal]"
+# ═══════════════════════════════════════════════════════════════
+
+[build-system]
+requires      = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+# ─────────────────────────────────────────────────────────────
+# Project Metadata
+# ─────────────────────────────────────────────────────────────
+[project]
+name        = "autocleanml"
+version     = "4.0.0"
+description = "AutoCleanML v4 — Intelligent Data Cleaning with KNN, IsolationForest, TargetEncoder, Lineage Tracking & Chunked Large-File Processing"
+readme      = "README.md"
+license     = { text = "MIT" }
+requires-python = ">=3.9"
+
+keywords = [
+  "data-cleaning", "machine-learning", "eda", "data-quality",
+  "automated", "pandas", "streamlit", "fastapi"
+]
+
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Operating System :: OS Independent",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Topic :: Scientific/Engineering :: Information Analysis",
+  "Development Status :: 4 - Beta",
+]
+
+# ─────────────────────────────────────────────────────────────
+# Core Dependencies
+# ─────────────────────────────────────────────────────────────
+dependencies = [
+  "pandas>=1.5.0",
+  "numpy>=1.23.0",
+  "scikit-learn>=1.1.0",
+  "scipy>=1.9.0",
+  "matplotlib>=3.6.0",
+  "seaborn>=0.12.0",
+  "pyyaml>=6.0",
+  "chardet>=5.0.0",
+  "streamlit>=1.28.0",
+  "joblib>=1.2.0",
+]
+
+# ─────────────────────────────────────────────────────────────
+# Optional Dependency Groups
+# ─────────────────────────────────────────────────────────────
+[project.optional-dependencies]
+
+# Local LLM via Ollama (no internet needed for inference)
+llm = [
+  "requests>=2.28.0",
+]
+
+# REST API
+api = [
+  "fastapi>=0.104.0",
+  "uvicorn[standard]>=0.24.0",
+  "python-multipart>=0.0.6",
+]
+
+# Causal inference
+causal = [
+  "dowhy>=0.11",
+  "econml>=0.14",
+]
+
+# Development tools
+dev = [
+  "pytest>=7.4.0",
+  "pytest-cov>=4.1.0",
+  "black>=23.0.0",
+  "flake8>=6.1.0",
+  "isort>=5.12.0",
+  "mypy>=1.5.0",
+  "jupyter>=1.0.0",
+  "ipykernel>=6.0.0",
+  "pre-commit>=3.0.0",
+]
+
+# Everything
+all = [
+  "autocleanml[llm,api,causal,dev]",
+]
+
+# ─────────────────────────────────────────────────────────────
+# CLI Entry Points
+# ─────────────────────────────────────────────────────────────
+[project.scripts]
+autoclean     = "run:main"
+autoclean-api = "src.api.api:start"
+
+# ─────────────────────────────────────────────────────────────
+# Package Discovery
+# ─────────────────────────────────────────────────────────────
+[tool.setuptools.packages.find]
+where   = ["."]
+include = ["src*", "config*"]
+exclude = ["tests*", "notebooks*", "outputs*", "data*"]
+
+[tool.setuptools.package-data]
+"*" = ["*.yaml", "*.json", "*.yml"]
+
+# ─────────────────────────────────────────────────────────────
+# Tool Configurations
+# ─────────────────────────────────────────────────────────────
+[tool.pytest.ini_options]
+testpaths    = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts      = "-v --tb=short"
+
+[tool.black]
+line-length    = 100
+target-version = ["py39", "py310", "py311"]
+include        = '\.pyi?$'
+
+[tool.isort]
+profile        = "black"
+line_length    = 100
+known_first_party = ["src"]
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
+
+[tool.coverage.run]
+source = ["src"]
+omit   = ["tests/*", "notebooks/*"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false

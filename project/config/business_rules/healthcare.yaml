@@ -1,0 +1,190 @@
+# ═══════════════════════════════════════════════════════════════════
+#  AutoCleanML — Healthcare Domain Business Rules
+#  Clinical, Hospital & Medical Records
+# ═══════════════════════════════════════════════════════════════════
+domain: healthcare
+display_name: "Healthcare & Clinical"
+icon: "🏥"
+description: "HIPAA-aligned clinical data constraints for patient records, lab results and hospital datasets."
+
+rules:
+
+  # ── Vital Signs ──────────────────────────────────────────────────
+  - column: age
+    type: range
+    min: 0
+    max: 120
+    severity: error
+    fix: clip
+    description: "Human age cannot be negative or exceed 120"
+
+  - column: heart_rate
+    type: range
+    min: 20
+    max: 300
+    severity: error
+    fix: set_null
+    description: "Heart rate must be 20–300 bpm"
+
+  - column: systolic_bp
+    type: range
+    min: 50
+    max: 300
+    severity: error
+    fix: set_null
+    description: "Systolic blood pressure must be 50–300 mmHg"
+
+  - column: diastolic_bp
+    type: range
+    min: 20
+    max: 200
+    severity: error
+    fix: set_null
+    description: "Diastolic blood pressure must be 20–200 mmHg"
+
+  - column: blood_pressure
+    type: range
+    min: 50
+    max: 250
+    severity: error
+    fix: set_null
+    description: "Blood pressure reading must be 50–250 mmHg"
+
+  - column: temperature
+    type: range
+    min: 30
+    max: 45
+    severity: error
+    fix: set_null
+    description: "Body temperature must be 30–45 °C"
+
+  - column: temperature_f
+    type: range
+    min: 86
+    max: 113
+    severity: error
+    fix: set_null
+    description: "Body temperature must be 86–113 °F"
+
+  - column: spo2
+    type: range
+    min: 50
+    max: 100
+    severity: error
+    fix: clip
+    description: "Blood oxygen saturation (SpO2) must be 50–100%"
+
+  - column: respiratory_rate
+    type: range
+    min: 5
+    max: 60
+    severity: error
+    fix: set_null
+    description: "Respiratory rate must be 5–60 breaths/min"
+
+  # ── Lab Results ──────────────────────────────────────────────────
+  - column: glucose
+    type: range
+    min: 20
+    max: 600
+    severity: error
+    fix: set_null
+    description: "Blood glucose must be 20–600 mg/dL"
+
+  - column: cholesterol
+    type: range
+    min: 50
+    max: 700
+    severity: error
+    fix: set_null
+    description: "Total cholesterol must be 50–700 mg/dL"
+
+  - column: hemoglobin
+    type: range
+    min: 1
+    max: 25
+    severity: error
+    fix: set_null
+    description: "Hemoglobin must be 1–25 g/dL"
+
+  - column: bmi
+    type: range
+    min: 10
+    max: 70
+    severity: error
+    fix: clip
+    description: "BMI must be 10–70 kg/m²"
+
+  - column: weight_kg
+    type: range
+    min: 0.5
+    max: 500
+    severity: error
+    fix: set_null
+    description: "Weight must be 0.5–500 kg"
+
+  - column: height_cm
+    type: range
+    min: 30
+    max: 250
+    severity: error
+    fix: set_null
+    description: "Height must be 30–250 cm"
+
+  # ── Mandatory Fields ─────────────────────────────────────────────
+  - column: patient_id
+    type: not_null
+    severity: error
+    description: "Patient ID must never be missing (HIPAA requirement)"
+
+  - column: mrn
+    type: not_null
+    severity: error
+    description: "Medical Record Number must be present"
+
+  # ── Enumerations ─────────────────────────────────────────────────
+  - column: gender
+    type: enum
+    values: [Male, Female, Other, Unknown, M, F]
+    severity: warning
+    description: "Gender must be a standardised value"
+
+  - column: blood_type
+    type: enum
+    values: [A+, A-, B+, B-, AB+, AB-, O+, O-]
+    severity: warning
+    description: "Blood type must be a valid ABO/Rh value"
+
+  - column: admission_type
+    type: enum
+    values: [Emergency, Elective, Urgent, Newborn, Trauma]
+    severity: warning
+    description: "Admission type must be recognised"
+
+  - column: discharge_disposition
+    type: enum
+    values: [Home, Transfer, Expired, AMA, Hospice, Rehab]
+    severity: warning
+    description: "Discharge disposition must be a valid code"
+
+  # ── Date Ordering ────────────────────────────────────────────────
+  - column: admission_date
+    type: date_order
+    before: discharge_date
+    severity: error
+    fix: set_null
+    description: "Admission date must precede discharge date"
+
+  - column: date_of_birth
+    type: date_order
+    before: admission_date
+    severity: error
+    fix: set_null
+    description: "Birth date must precede admission date"
+
+  - column: surgery_date
+    type: date_order
+    before: discharge_date
+    severity: warning
+    fix: set_null
+    description: "Surgery date must be before discharge"

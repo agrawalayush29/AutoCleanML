@@ -1,0 +1,182 @@
+# ═══════════════════════════════════════════════════════════════════
+#  AutoCleanML — Human Resources Domain Business Rules
+# ═══════════════════════════════════════════════════════════════════
+domain: hr
+display_name: "Human Resources"
+icon: "👥"
+description: "Labour-law aligned constraints for employee, payroll and workforce datasets."
+
+rules:
+
+  # ── Demographics ─────────────────────────────────────────────────
+  - column: age
+    type: range
+    min: 18
+    max: 80
+    severity: error
+    fix: clip
+    description: "Employee age must be 18–80 (working age)"
+
+  - column: experience_years
+    type: range
+    min: 0
+    max: 60
+    severity: error
+    fix: clip
+    description: "Years of experience must be 0–60"
+
+  - column: tenure_years
+    type: range
+    min: 0
+    max: 60
+    severity: warning
+    fix: clip
+    description: "Tenure must be 0–60 years"
+
+  # ── Compensation ─────────────────────────────────────────────────
+  - column: salary
+    type: positive
+    severity: error
+    fix: set_null
+    description: "Salary must be positive (above 0)"
+
+  - column: annual_salary
+    type: positive
+    severity: error
+    fix: set_null
+    description: "Annual salary must be positive"
+
+  - column: monthly_salary
+    type: positive
+    severity: error
+    fix: set_null
+    description: "Monthly salary must be positive"
+
+  - column: bonus
+    type: range
+    min: 0
+    max: 100000000
+    severity: warning
+    fix: set_null
+    description: "Bonus must be non-negative"
+
+  - column: hourly_rate
+    type: range
+    min: 0
+    max: 100000
+    severity: error
+    fix: set_null
+    description: "Hourly rate must be positive"
+
+  # ── Performance ──────────────────────────────────────────────────
+  - column: performance_score
+    type: range
+    min: 0
+    max: 100
+    severity: error
+    fix: clip
+    description: "Performance score must be 0–100"
+
+  - column: performance_rating
+    type: range
+    min: 1
+    max: 5
+    severity: error
+    fix: clip
+    description: "Performance rating must be 1–5"
+
+  - column: satisfaction_score
+    type: range
+    min: 0
+    max: 10
+    severity: warning
+    fix: clip
+    description: "Satisfaction score must be 0–10"
+
+  - column: engagement_score
+    type: range
+    min: 0
+    max: 100
+    severity: warning
+    fix: clip
+    description: "Engagement score must be 0–100"
+
+  # ── Attendance ───────────────────────────────────────────────────
+  - column: absence_days
+    type: range
+    min: 0
+    max: 365
+    severity: warning
+    fix: clip
+    description: "Absence days in a year must be 0–365"
+
+  - column: overtime_hours
+    type: range
+    min: 0
+    max: 3000
+    severity: warning
+    fix: clip
+    description: "Overtime hours per year must be 0–3000"
+
+  # ── Mandatory Fields ─────────────────────────────────────────────
+  - column: employee_id
+    type: not_null
+    severity: error
+    description: "Employee ID must never be missing"
+
+  - column: department
+    type: not_null
+    severity: warning
+    description: "Department must be assigned"
+
+  # ── Enumerations ─────────────────────────────────────────────────
+  - column: department
+    type: enum
+    values: [Engineering, HR, Finance, Marketing, Sales, Operations, Legal, IT, R&D, Management, Customer Service, Procurement]
+    severity: warning
+    description: "Department must be a recognised value"
+
+  - column: employment_type
+    type: enum
+    values: [Full-Time, Part-Time, Contract, Intern, Freelance, Consultant]
+    severity: warning
+    description: "Employment type must be a recognised value"
+
+  - column: gender
+    type: enum
+    values: [Male, Female, Other, Prefer not to say, M, F]
+    severity: warning
+    description: "Gender must be a standardised value"
+
+  - column: attrition
+    type: enum
+    values: [Yes, No, 0, 1, True, False]
+    severity: warning
+    description: "Attrition must be a binary value"
+
+  - column: marital_status
+    type: enum
+    values: [Single, Married, Divorced, Widowed, Separated]
+    severity: warning
+    description: "Marital status must be a recognised value"
+
+  - column: education_level
+    type: enum
+    values: [High School, Diploma, Bachelor, Master, PhD, Other]
+    severity: warning
+    description: "Education level must be a recognised value"
+
+  # ── Date Ordering ────────────────────────────────────────────────
+  - column: hire_date
+    type: date_order
+    before: termination_date
+    severity: error
+    fix: set_null
+    description: "Hire date must precede termination date"
+
+  - column: date_of_birth
+    type: date_order
+    before: hire_date
+    severity: error
+    fix: set_null
+    description: "Birth date must precede hire date"

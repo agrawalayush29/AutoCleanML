@@ -1,0 +1,121 @@
+# ═══════════════════════════════════════════════════════════════════
+#  AutoCleanML — Generic / Universal Business Rules (Fallback)
+# ═══════════════════════════════════════════════════════════════════
+domain: generic
+display_name: "Generic / Universal"
+icon: "🌐"
+description: "Common cross-domain constraints applicable to any dataset."
+
+rules:
+
+  # ── Demographic ──────────────────────────────────────────────────
+  - column: age
+    type: range
+    min: 0
+    max: 120
+    severity: error
+    fix: clip
+    description: "Human age cannot be negative or exceed 120"
+
+  - column: salary
+    type: positive
+    severity: error
+    fix: set_null
+    description: "Salary must be positive"
+
+  - column: income
+    type: positive
+    severity: error
+    fix: set_null
+    description: "Income must be positive"
+
+  - column: performance_score
+    type: range
+    min: 0
+    max: 100
+    severity: error
+    fix: clip
+    description: "Performance score is 0–100"
+
+  # ── Physical ────────────────────────────────────────────────────
+  - column: weight_kg
+    type: range
+    min: 0.5
+    max: 500
+    severity: warning
+    fix: set_null
+    description: "Weight must be 0.5–500 kg"
+
+  - column: height_cm
+    type: range
+    min: 30
+    max: 250
+    severity: warning
+    fix: set_null
+    description: "Height must be 30–250 cm"
+
+  - column: bmi
+    type: range
+    min: 10
+    max: 70
+    severity: warning
+    fix: clip
+    description: "BMI must be 10–70 kg/m²"
+
+  # ── Scores & Ratings ────────────────────────────────────────────
+  - column: score
+    type: range
+    min: 0
+    max: 100
+    severity: warning
+    fix: clip
+    description: "Scores are expected in 0–100 range"
+
+  - column: rating
+    type: range
+    min: 1
+    max: 5
+    severity: warning
+    fix: clip
+    description: "Ratings are expected in 1–5 range"
+
+  - column: percentage
+    type: range
+    min: 0
+    max: 100
+    severity: warning
+    fix: clip
+    description: "Percentage must be 0–100"
+
+  # ── Geographic ──────────────────────────────────────────────────
+  - column: latitude
+    type: range
+    min: -90
+    max: 90
+    severity: error
+    fix: set_null
+    description: "Latitude must be between -90 and 90"
+
+  - column: longitude
+    type: range
+    min: -180
+    max: 180
+    severity: error
+    fix: set_null
+    description: "Longitude must be between -180 and 180"
+
+  # ── Time ────────────────────────────────────────────────────────
+  - column: year
+    type: range
+    min: 1800
+    max: 2100
+    severity: warning
+    fix: clip
+    description: "Year must be between 1800 and 2100"
+
+  # ── Regex ───────────────────────────────────────────────────────
+  - column: email
+    type: regex
+    pattern: '^[\w.+-]+@[\w-]+\.[a-zA-Z]{2,}$'
+    severity: warning
+    description: "Email must be valid format"
