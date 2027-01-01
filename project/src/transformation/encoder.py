@@ -186,12 +186,12 @@ class Encoder:
     def _encode_label(self, lf: pl.LazyFrame, col: str, n_unique: int):
         """Fully lazy — works for any file size."""
         lf = lf.with_columns(
-            pl.col(col).cast(pl.Categorical).cast(pl.Int32).alias(col)
+            (pl.col(col).rank("dense").cast(pl.Int32) - 1).alias(col)
         )
         return lf, [_op(
             "LabelEncoding", col,
             f"Encoded {n_unique} categories as integers",
-            "polars Categorical→Int32 lazy", "polars_categorical_cast",
+            "polars dense rank→Int32 lazy", "polars_dense_rank",
         )]
 
     def _encode_frequency(
