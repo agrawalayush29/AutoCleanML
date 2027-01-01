@@ -304,6 +304,7 @@ async def upload_file(file: UploadFile = File(...)):
 
     # Stream to temp file in chunks (handles large files)
     suffix = ".csv" if file.filename.endswith(".csv") else ".parquet"
+    (ROOT / "outputs").mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile(suffix=suffix, delete=False, mode="wb", dir=str(ROOT / "outputs")) as tmp:
         CHUNK = 64 * 1024 * 1024  # 64 MB
         while True:

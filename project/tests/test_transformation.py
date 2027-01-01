@@ -242,11 +242,11 @@ class TestEncoder:
         assert set(result["gender"].drop_nulls().to_list()).issubset({0, 1})
 
     def test_label_encodes_medium_cardinality(self):
-        depts = ["Eng", "HR", "Mgmt", "Finance", "Legal",
-                 "Eng", "HR", "Mgmt", "Finance", "Legal"]
+        # More than max_cardinality_ohe (10), so the encoder uses labels, not one-hot
+        depts = [f"Dept{i}" for i in range(12)]
         df = pl.DataFrame({"dept": depts})
         meta = {"dept": make_meta("category", is_categorical=True,
-                                   is_numeric=False, unique_count=5)}
+                                   is_numeric=False, unique_count=12)}
         result_lf, ops = self.encoder.encode(lf(df), meta, target_col=None)
         result = result_lf.collect()
         # label encoding converts Utf8 → Int32

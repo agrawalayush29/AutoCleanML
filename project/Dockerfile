@@ -36,13 +36,11 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 WORKDIR /app
 
 # Copy requirements first (Docker layer caching)
-COPY requirements.txt requirements_v3.txt* ./
+COPY requirements_v4.txt ./
 
 # Install Python dependencies
 RUN pip install --no-cache-dir --upgrade pip && \
-    pip install --no-cache-dir -r requirements.txt && \
-    pip install --no-cache-dir fastapi uvicorn python-multipart && \
-    pip install --no-cache-dir streamlit
+    pip install --no-cache-dir -r requirements_v4.txt
 
 # Copy entire project
 COPY . .

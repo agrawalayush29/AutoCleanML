@@ -16,8 +16,7 @@ case "$1" in
     echo "Starting AutoCleanML FastAPI server on port 8000..."
     exec uvicorn src.api.api:app \
       --host 0.0.0.0 \
-      --port 8000 \
-      --workers 2
+      --port 8000
     ;;
 
   python|run)
